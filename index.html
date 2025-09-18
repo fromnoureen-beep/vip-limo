@@ -2527,25 +2527,29 @@ End of comment */
                                                                 </div>
                                                         </div>
 
-                                                        <!-- Trip Details at Bottom -->
+                                                        <!-- Trip Details Section -->
                                                         <div class="trip-details"
-                                                                style="margin-top:15px; padding:12px; border-radius:10px; background:#f8f9fa; border:1px solid #eee;">
-                                                                <h5 style="margin:0 0 6px 0; color:#0d2d62;">Your Trip Details</h5>
-                                                                <p style="margin:0 0 3px 0; font-size:14px;"><strong>Pickup:</strong> Boston Logan
-                                                                        International Airport
-                                                                        (BOS),
-                                                                        Boston, MA, USA</p>
-                                                                <p style="margin:0 0 3px 0; font-size:14px;"><strong>Dropoff:</strong> Houston Premium
-                                                                        Outlets, Hempstead
-                                                                        Road,
-                                                                        Cypress, TX, USA</p>
-                                                                <p style="margin:0 0 3px 0; font-size:14px;"><strong>Date & Time:</strong> 09/16/2025,
-                                                                        12:00 AM</p>
-                                                                <p style="margin:0 0 3px 0; font-size:14px;"><strong>Passengers:</strong> 1 |
-                                                                        <strong>Luggage:</strong> 1
-                                                                </p>
-                                                                <p style="margin:0; font-size:14px;"><strong>Vehicle:</strong> 2/3 Passenger Luxury
-                                                                        Suburban</p>
+                                                                style="margin-top:15px; padding:15px; border-radius:10px; background:#f8f9fa; border:1px solid #eee;">
+                                                                <h5 style="margin:0 0 10px 0; color:#0d2d62;">🚗 Your Trip Details</h5>
+                                                                <div id="trip-details-content-modal">
+                                                                        <!-- Trip details will be dynamically loaded here -->
+                                                                </div>
+                                                        </div>
+
+                                                        <!-- Selected Vehicle Section (initially hidden) -->
+                                                        <div id="selected-vehicle" style="display:none; margin-top:15px; padding:15px; border-radius:10px; background:#e8f4fd; border:2px solid #0d2d62;">
+                                                                <h5 style="margin:0 0 10px 0; color:#0d2d62;">✅ Selected Vehicle</h5>
+                                                                <div id="selected-vehicle-content">
+                                                                        <!-- Selected vehicle details will be shown here -->
+                                                                </div>
+                                                                
+                                                                <!-- Book Reservation Button -->
+                                                                <div style="margin-top:15px; text-align:center;">
+                                                                        <button id="book-reservation-btn" 
+                                                                                style="background:#0d2d62; color:white; border:none; padding:12px 30px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; transition:background 0.3s;">
+                                                                                📅 Book Reservation
+                                                                        </button>
+                                                                </div>
                                                         </div>
                                                 </div>
                                         </div>
@@ -2656,11 +2660,31 @@ End of comment */
                                         // Update trip details display
                                         function updateTripDetails() {
                                                 const tripDetailsHTML = `
-                                                        <p style="margin:0 0 3px 0; font-size:14px;"><strong>Pickup:</strong> ${tripData.pickup}</p>
-                                                        <p style="margin:0 0 3px 0; font-size:14px;"><strong>Dropoff:</strong> ${tripData.dropoff}</p>
-                                                        <p style="margin:0 0 3px 0; font-size:14px;"><strong>Date & Time:</strong> ${tripData.pickupDate}, ${tripData.pickupTime}</p>
-                                                        <p style="margin:0 0 3px 0; font-size:14px;"><strong>Passengers:</strong> ${tripData.passengers}</p>
-                                                        ${distanceData ? `<p style="margin:0 0 3px 0; font-size:14px;"><strong>Distance:</strong> ${distanceData.distance} (${distanceData.duration})</p>` : ''}
+                                                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                                                <div>
+                                                                        <p style="margin:0 0 5px 0; font-size:14px;"><strong>📍 Pickup:</strong><br/>${tripData.pickup}</p>
+                                                                        <p style="margin:0 0 5px 0; font-size:14px;"><strong>🎯 Dropoff:</strong><br/>${tripData.dropoff}</p>
+                                                                </div>
+                                                                <div>
+                                                                        <p style="margin:0 0 5px 0; font-size:14px;"><strong>📅 Date:</strong> ${tripData.pickupDate}</p>
+                                                                        <p style="margin:0 0 5px 0; font-size:14px;"><strong>⏰ Time:</strong> ${tripData.pickupTime}</p>
+                                                                        <p style="margin:0 0 5px 0; font-size:14px;"><strong>👥 Passengers:</strong> ${tripData.passengers}</p>
+                                                                </div>
+                                                        </div>
+                                                        ${distanceData ? `
+                                                                <div style="background: #0d2d62; color: white; padding: 10px; border-radius: 8px; text-align: center; margin-top: 10px;">
+                                                                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                                                                <div>
+                                                                                        <div style="font-size: 18px; font-weight: bold;">📏 ${distanceData.distance}</div>
+                                                                                        <div style="font-size: 12px; opacity: 0.8;">Distance</div>
+                                                                                </div>
+                                                                                <div>
+                                                                                        <div style="font-size: 18px; font-weight: bold;">⏱️ ${distanceData.duration}</div>
+                                                                                        <div style="font-size: 12px; opacity: 0.8;">Duration</div>
+                                                                                </div>
+                                                                        </div>
+                                                                </div>
+                                                        ` : ''}
                                                 `;
                                                 
                                                 // Update in modal
