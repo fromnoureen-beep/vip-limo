@@ -1,42 +1,48 @@
-# VIP Limo Static Website
+# VIP Limo Transportation Website
 
 ## Overview
-This is a static WordPress site export for a VIP limousine service company. The project has been imported from a WordPress export and converted to run as a static website using Node.js and Express.js server.
+This is a VIP Limo transportation website built as a static WordPress export with Node.js backend functionality. The website provides booking services for luxury vehicle transportation in the Boston area.
 
 ## Project Structure
-- **index.html**: Main homepage
-- **server.js**: Express.js static file server
-- **package.json**: Node.js dependencies and scripts
-- **wp-content/**: WordPress assets (themes, plugins, uploads)
-- **wp-includes/**: WordPress core assets (blocks, styles)
-- Various page directories (about-us/, contact-us/, fleets/, etc.)
-
-## Recent Changes
-- **2025-09-18**: Initial setup completed
-  - Created Express.js server to serve static files
-  - Configured workflow to run on port 5000
-  - Set up deployment configuration for autoscale
-  - Added proper caching headers for development
-
-## Technical Setup
-- **Frontend**: Static HTML/CSS/JS (WordPress export)
-- **Backend**: Node.js with Express.js serving static files  
-- **Port**: 5000 (configured for Replit environment)
-- **Deployment**: Autoscale configuration for production
+- **Frontend**: Static WordPress site export served by Express.js
+- **Backend**: Node.js/Express API server with SQLite database  
+- **Database**: SQLite with vehicle fleet data and reservation system
+- **Integration**: Google Maps API for distance calculation, Stripe for payments
 
 ## Key Features
-- Professional VIP limousine service website
-- Responsive design with Elementor-based layouts
-- Image galleries and service pages
-- Contact forms and booking functionality (static)
-- Multiple service pages (fleets, locations, etc.)
+- Vehicle booking system with real-time availability
+- Distance and fare calculation using Google Maps API
+- Database-driven fleet management
+- Reservation management system
+- Responsive design optimized for mobile and desktop
 
-## Known Issues
-- Some WordPress JavaScript plugins show console errors (expected for static export)
-- Dynamic WordPress features are not functional in static environment
-- Contact forms may need backend integration for functionality
+## Technical Setup
+- **Server**: Express.js on port 5000 (0.0.0.0 binding for Replit)
+- **Database**: SQLite with auto-initialization
+- **API Routes**: `/api/calculate-distance`, `/api/get-available-vehicles`, `/api/create-reservation`
+- **Cache Control**: Disabled for development (no-cache headers)
 
-## User Preferences
-- Clean, professional design maintained
-- Fast loading with cache control headers
-- Mobile-responsive layout preserved
+## Current Status
+✅ Project successfully imported and configured for Replit environment
+✅ Dependencies installed and server running
+✅ Database initialized with vehicle fleet data
+✅ Deployment configuration set to autoscale
+✅ Website accessible and functional
+
+## API Endpoints
+- `POST /api/calculate-distance` - Calculate distance and time between locations
+- `POST /api/get-available-vehicles` - Get available vehicles with pricing
+- `POST /api/create-reservation` - Create new booking reservation
+- `GET /api/reservations` - Get all reservations (admin)
+
+## Environment Variables
+- `GOOGLE_API_KEY` - Required for Google Maps distance calculation
+- Database file: `reservations.db` (auto-created)
+
+## Recent Changes (September 18, 2025)
+- Imported GitHub repository and set up Replit environment
+- Installed all Node.js dependencies
+- Configured server for Replit hosting (port 5000, 0.0.0.0 binding)
+- Set up autoscale deployment configuration
+- Database tables initialized with vehicle fleet data
+- Website fully functional with booking system operational
