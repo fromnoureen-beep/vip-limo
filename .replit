@@ -1,4 +1,4 @@
-modules = ["nodejs-20", "web"]
+modules = ["nodejs-20", "web", "python-3.11"]
 
 [nix]
 channel = "stable-25_05"
@@ -17,15 +17,15 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "VIP Limo Website"
+args = "VIP Limo Static Site"
 
 [[workflows.workflow]]
-name = "VIP Limo Website"
+name = "VIP Limo Static Site"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npm start"
+args = "python -m http.server 5000"
 waitForPort = 5000
 
 [workflows.workflow.metadata]
@@ -35,6 +35,10 @@ outputType = "webview"
 localPort = 5000
 externalPort = 80
 
+[[ports]]
+localPort = 42989
+externalPort = 3000
+
 [deployment]
 deploymentTarget = "autoscale"
-run = ["node", "server.js"]
+run = ["python", "-m", "http.server", "5000"]

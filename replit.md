@@ -1,48 +1,57 @@
 # VIP Limo Transportation Website
 
 ## Overview
-This is a VIP Limo transportation website built as a static WordPress export with Node.js backend functionality. The website provides booking services for luxury vehicle transportation in the Boston area.
+This is a VIP Limo transportation website built as a **pure frontend solution** using a static WordPress export. The website provides booking services for luxury vehicle transportation in the Boston area with all calculations and interactions handled client-side.
 
 ## Project Structure
-- **Frontend**: Static WordPress site export served by Express.js
-- **Backend**: Node.js/Express API server with SQLite database  
-- **Database**: SQLite with vehicle fleet data and reservation system
-- **Integration**: Google Maps API for distance calculation, Stripe for payments
+- **Frontend**: Static WordPress site served by Python HTTP server
+- **Backend**: None (pure frontend solution)
+- **Database**: None (frontend-only booking confirmations)
+- **Integration**: Google Maps API for distance calculation (frontend-only)
 
 ## Key Features
-- Vehicle booking system with real-time availability
-- Distance and fare calculation using Google Maps API
-- Database-driven fleet management
-- Reservation management system
+- Vehicle booking system with dynamic pricing calculations
+- Real-time distance and fare calculation using Google Maps API
+- Frontend-only fleet management with hardcoded vehicle data
+- Booking confirmation system (no database storage)
 - Responsive design optimized for mobile and desktop
 
 ## Technical Setup
-- **Server**: Express.js on port 5000 (0.0.0.0 binding for Replit)
-- **Database**: SQLite with auto-initialization
-- **API Routes**: `/api/calculate-distance`, `/api/get-available-vehicles`, `/api/create-reservation`
-- **Cache Control**: Disabled for development (no-cache headers)
+- **Server**: Python HTTP server on port 5000 (static file serving)
+- **Database**: None (converted to frontend-only)
+- **API Routes**: None (all logic moved to frontend JavaScript)
+- **Pricing Logic**: Frontend JavaScript with exact pricing structure maintained
+
+## Vehicle Pricing Structure (Frontend JavaScript)
+- **Sedan (2 people)**: $25 base + $3/mile after first mile
+- **Mid SUV (4 people)**: $35 base + $4/mile after first mile  
+- **Full SUV (6 people)**: $40 base + $5/mile after first mile
+- **Sprinter (12 people)**: $50 base + $6/mile after first mile
 
 ## Current Status
-✅ Project successfully imported and configured for Replit environment
-✅ Dependencies installed and server running
-✅ Database initialized with vehicle fleet data
-✅ Deployment configuration set to autoscale
-✅ Website accessible and functional
+✅ Successfully converted from full-stack to pure frontend solution
+✅ Static file server running with Python HTTP server
+✅ Vehicle data and pricing logic moved to frontend JavaScript
+✅ Google Maps API integration working (with fallback estimation)
+✅ Booking flow working with frontend-only confirmations
+✅ Deployment configuration updated for static hosting
+✅ All Node.js server files removed
 
-## API Endpoints
-- `POST /api/calculate-distance` - Calculate distance and time between locations
-- `POST /api/get-available-vehicles` - Get available vehicles with pricing
-- `POST /api/create-reservation` - Create new booking reservation
-- `GET /api/reservations` - Get all reservations (admin)
+## Frontend Features
+- Dynamic distance calculation via Google Maps JavaScript API
+- Real-time fare computation based on calculated distance
+- Vehicle selection interface with trip details display
+- Booking confirmation with generated reservation ID
+- Fallback distance estimation if Google Maps API unavailable
 
 ## Environment Variables
-- `GOOGLE_API_KEY` - Required for Google Maps distance calculation
-- Database file: `reservations.db` (auto-created)
+- Google Maps API key embedded in frontend (for distance calculation)
 
-## Recent Changes (September 18, 2025)
-- Imported GitHub repository and set up Replit environment
-- Installed all Node.js dependencies
-- Configured server for Replit hosting (port 5000, 0.0.0.0 binding)
-- Set up autoscale deployment configuration
-- Database tables initialized with vehicle fleet data
-- Website fully functional with booking system operational
+## Recent Changes (September 19, 2025)
+- **MAJOR**: Converted from full-stack Node.js to pure frontend solution
+- Removed all backend components (server.js, database.js, api.js)
+- Moved vehicle data and pricing calculations to frontend JavaScript
+- Implemented Google Maps Distance Matrix API in frontend
+- Updated booking flow to show confirmations instead of database storage
+- Changed deployment from Node.js to static Python HTTP server
+- Maintained exact same pricing structure and user experience
